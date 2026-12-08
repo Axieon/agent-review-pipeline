@@ -1,0 +1,6 @@
+{
+	"records": [
+		{ "head": "3f9e21d4c0a7", "verdict": "findings", "at": "2026-01-15T10:05:00Z", "note": "notes/app-44-3f9e21d4.md" },
+		{ "head": "e52d1f6b9a10", "verdict": "clean", "at": "2026-01-15T11:20:00Z", "note": "notes/app-44-e52d1f6b.md" }
+	]
+}

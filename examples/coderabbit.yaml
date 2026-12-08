@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# A .coderabbit.yaml for a repo where agents open many PRs under one account.
+# Goal: one review per PR in the normal case, two when fixes follow. Check CodeRabbit's docs for your plan.
+language: "en-US"
+reviews:
+  profile: "chill"
+  # Approve once the latest commit has a completed review and all threads are resolved.
+  # Then a top-level `@coderabbitai resolve` closes answered threads without spending a review.
+  auto_approvals:
+    enabled: true
+  poem: false
+  auto_review:
+    enabled: true
+    drafts: false                  # agents open drafts; the queue asks for the review
+    auto_incremental_review: false # a push doesn't start a review; the queue asks once the fixes are in
+    base_branches:
+      - "^dev$"
+    ignore_title_keywords:
+      - "Release:"                 # dev -> main release PRs only carry reviewed commits
+  path_filters:
+    - "!pnpm-lock.yaml"            # lock and generated files count toward the file cap and add nothing
+knowledge_base:
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      - "**/CLAUDE.md"             # your agents' rules double as review guidelines
+chat:
+  auto_reply: true

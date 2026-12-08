@@ -1,0 +1,8 @@
+{
+	"owner": "your-org",
+	"entries": [
+		{ "repo": "app", "pr": 41, "priority": "high", "session": "worker-1", "note": "billing fix" },
+		{ "repo": "app", "pr": 44, "session": "worker-2", "reviewAfterMerge": ["app#41"] },
+		{ "repo": "worker", "pr": 12, "priority": "low", "session": "worker-3", "hold": "owner's design check" }
+	]
+}
